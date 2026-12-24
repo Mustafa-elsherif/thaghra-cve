@@ -1,0 +1,189 @@
+{
+ "model": {
+  "strength": 3.0,
+  "fitting_cves": 113693,
+  "fitting_exploited": 837,
+  "tokens_kept": 49159,
+  "calibration_cves": 28531,
+  "trained_on": "CVEs published before 2023-01-01",
+  "calibrated_on": "CVEs published in 2023",
+  "sources": {
+   "nvd_release": "v2026.12.24-010015",
+   "kev_commit": "2907ab2297f5f3350e92cc0e1359bcc703371a57"
+  }
+ },
+ "periods": {
+  "test": {
+   "cves": 39937,
+   "exploited": 165,
+   "models": {
+    "Thaghra": {
+     "average_precision": 0.0992,
+     "roc_auc": 0.8129,
+     "recall_top_1pct": 0.1939,
+     "recall_top_5pct": 0.4364,
+     "precision_top_100": 0.17,
+     "listed_a_week_or_more_later": 91,
+     "of_those_in_top_1pct_on_day_one": 14,
+     "median_days_flagged_before_listing": 5.5
+    },
+    "CVSS base score": {
+     "average_precision": 0.0254,
+     "roc_auc": 0.7646,
+     "recall_top_1pct": 0.0485,
+     "recall_top_5pct": 0.1879,
+     "precision_top_100": 0.05,
+     "listed_a_week_or_more_later": 91,
+     "of_those_in_top_1pct_on_day_one": 5,
+     "median_days_flagged_before_listing": 8.5
+    },
+    "Vendor's past exploit rate": {
+     "average_precision": 0.0299,
+     "roc_auc": 0.7536,
+     "recall_top_1pct": 0.097,
+     "recall_top_5pct": 0.3394,
+     "precision_top_100": 0.04,
+     "listed_a_week_or_more_later": 91,
+     "of_those_in_top_1pct_on_day_one": 8,
+     "median_days_flagged_before_listing": 10.0
+    },
+    "Text only": {
+     "average_precision": 0.0731,
+     "roc_auc": 0.8143,
+     "recall_top_1pct": 0.1939,
+     "recall_top_5pct": 0.4424,
+     "precision_top_100": 0.17,
+     "listed_a_week_or_more_later": 91,
+     "of_those_in_top_1pct_on_day_one": 10,
+     "median_days_flagged_before_listing": 2.0
+    },
+    "Facts only (CWE, CVSS, vendor, CNA)": {
+     "average_precision": 0.0362,
+     "roc_auc": 0.8177,
+     "recall_top_1pct": 0.1333,
+     "recall_top_5pct": 0.3455,
+     "precision_top_100": 0.07,
+     "listed_a_week_or_more_later": 91,
+     "of_those_in_top_1pct_on_day_one": 11,
+     "median_days_flagged_before_listing": 6.5
+    },
+    "Without vendor, product and CNA": {
+     "average_precision": 0.0839,
+     "roc_auc": 0.8148,
+     "recall_top_1pct": 0.1818,
+     "recall_top_5pct": 0.4485,
+     "precision_top_100": 0.17,
+     "listed_a_week_or_more_later": 91,
+     "of_those_in_top_1pct_on_day_one": 12,
+     "median_days_flagged_before_listing": 5.0
+    }
+   },
+   "interval_95": {
+    "average_precision": [
+     0.0581,
+     0.1477
+    ],
+    "recall_top_1pct": [
+     0.1295,
+     0.2572
+    ],
+    "cvss_recall_top_1pct": [
+     0.0174,
+     0.0833
+    ]
+   },
+   "calibration": [
+    {
+     "band": "bottom 90%",
+     "cves": 34939,
+     "mean_forecast": 0.0023,
+     "share_exploited": 0.002
+    },
+    {
+     "band": "90-99%",
+     "cves": 4405,
+     "mean_forecast": 0.0187,
+     "share_exploited": 0.0129
+    },
+    {
+     "band": "99-99.9%",
+     "cves": 533,
+     "mean_forecast": 0.0862,
+     "share_exploited": 0.0488
+    },
+    {
+     "band": "top 0.1%",
+     "cves": 60,
+     "mean_forecast": 0.3862,
+     "share_exploited": 0.2167
+    }
+   ]
+  },
+  "recent": {
+   "cves": 172941,
+   "exploited": 492,
+   "models": {
+    "Thaghra": {
+     "average_precision": 0.0392,
+     "roc_auc": 0.6926,
+     "recall_top_1pct": 0.1362,
+     "recall_top_5pct": 0.2988,
+     "precision_top_100": 0.13,
+     "listed_a_week_or_more_later": 228,
+     "of_those_in_top_1pct_on_day_one": 20,
+     "median_days_flagged_before_listing": 2
+    },
+    "CVSS base score": {
+     "average_precision": 0.0259,
+     "roc_auc": 0.8102,
+     "recall_top_1pct": 0.1159,
+     "recall_top_5pct": 0.3435,
+     "precision_top_100": 0.08,
+     "listed_a_week_or_more_later": 228,
+     "of_those_in_top_1pct_on_day_one": 32,
+     "median_days_flagged_before_listing": 10
+    },
+    "Vendor's past exploit rate": {
+     "average_precision": 0.0158,
+     "roc_auc": 0.7215,
+     "recall_top_1pct": 0.0711,
+     "recall_top_5pct": 0.25,
+     "precision_top_100": 0.08,
+     "listed_a_week_or_more_later": 228,
+     "of_those_in_top_1pct_on_day_one": 14,
+     "median_days_flagged_before_listing": 2
+    },
+    "Text only": {
+     "average_precision": 0.0339,
+     "roc_auc": 0.7557,
+     "recall_top_1pct": 0.1443,
+     "recall_top_5pct": 0.3028,
+     "precision_top_100": 0.2,
+     "listed_a_week_or_more_later": 228,
+     "of_those_in_top_1pct_on_day_one": 26,
+     "median_days_flagged_before_listing": 2
+    },
+    "Facts only (CWE, CVSS, vendor, CNA)": {
+     "average_precision": 0.0193,
+     "roc_auc": 0.7231,
+     "recall_top_1pct": 0.0894,
+     "recall_top_5pct": 0.2846,
+     "precision_top_100": 0.11,
+     "listed_a_week_or_more_later": 228,
+     "of_those_in_top_1pct_on_day_one": 15,
+     "median_days_flagged_before_listing": 2.0
+    },
+    "Without vendor, product and CNA": {
+     "average_precision": 0.0271,
+     "roc_auc": 0.6865,
+     "recall_top_1pct": 0.122,
+     "recall_top_5pct": 0.2744,
+     "precision_top_100": 0.1,
+     "listed_a_week_or_more_later": 228,
+     "of_those_in_top_1pct_on_day_one": 21,
+     "median_days_flagged_before_listing": 2.0
+    }
+   }
+  }
+ }
+}
