@@ -52,7 +52,9 @@ def test_rejected_and_empty_records_are_skipped():
 def test_a_feed_streams_and_round_trips(tmp_path):
     feed = tmp_path / "CVE-2024.json.xz"
     with lzma.open(feed, "wt") as f:
-        json.dump({"cve_items": [ITEM, {**ITEM, "id": "CVE-2024-0002", "vulnStatus": "Rejected"}]}, f)
+        json.dump(
+            {"cve_items": [ITEM, {**ITEM, "id": "CVE-2024-0002", "vulnStatus": "Rejected"}]}, f
+        )
     rows = list(read_feed(feed))
     assert [r.id for r in rows] == ["CVE-2024-0001"]
     target = tmp_path / "records.jsonl.gz"

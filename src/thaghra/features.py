@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterator
+from itertools import pairwise
 
 from .records import Record
 
@@ -16,7 +17,7 @@ _VERSION = re.compile(r"\b\d+(?:\.\d+)+\w*\b")
 # Words that say nothing about the flaw but would let the model learn a CVE's year or numbering.
 _DROP = frozenset("""a an and are as at be by can could for from has have in is it its may of on or
 that the this to was were which with via when where through prior before after versions version
-cve""".split())  # fmt: skip
+cve""".split())  # noqa: SIM905  # fmt: skip
 SHORT = {"attackVector": "av", "attackComplexity": "ac", "privilegesRequired": "pr",
          "userInteraction": "ui", "scope": "s", "confidentialityImpact": "c",
          "integrityImpact": "i", "availabilityImpact": "a"}  # fmt: skip
@@ -30,7 +31,7 @@ def words(text: str) -> list[str]:
 def tokens(r: Record) -> Iterator[str]:
     w = words(r.text)
     seen: set[str] = set()
-    for t in (*w, *(f"{a} {b}" for a, b in zip(w, w[1:], strict=False))):
+    for t in (*w, *(f"{a} {b}" for a, b in pairwise(w))):
         if t not in seen:
             seen.add(t)
             yield t

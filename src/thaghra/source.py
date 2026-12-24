@@ -13,7 +13,9 @@ import urllib.request
 from pathlib import Path
 
 NVD_RELEASE = "v2026.12.24-010015"
-NVD_URL = "https://github.com/fkie-cad/nvd-json-data-feeds/releases/download/{release}/CVE-{year}.json.xz"
+NVD_URL = (
+    "https://github.com/fkie-cad/nvd-json-data-feeds/releases/download/{release}/CVE-{year}.json.xz"
+)
 KEV_COMMIT = "2907ab2297f5f3350e92cc0e1359bcc703371a57"
 KEV_URL = f"https://raw.githubusercontent.com/cisagov/kev-data/{KEV_COMMIT}/known_exploited_vulnerabilities.json"
 
@@ -54,9 +56,11 @@ def check(path: Path) -> Path:
 
 
 def _download(url: str, target: Path) -> None:
+    if not url.startswith("https://"):
+        raise ValueError("only https sources are read")
     partial = target.with_name(target.name + ".part")
     agent = "thaghra (+https://github.com/Mustafa-elsherif/thaghra-cve)"
-    request = urllib.request.Request(url, headers={"User-Agent": agent})
+    request = urllib.request.Request(url, headers={"User-Agent": agent})  # noqa: S310 (https checked above)
     with urllib.request.urlopen(request, timeout=300) as response, partial.open("wb") as out:  # noqa: S310
         while block := response.read(1 << 20):
             out.write(block)
@@ -69,7 +73,9 @@ def _download(url: str, target: Path) -> None:
 def fetch(folder: Path) -> list[Path]:
     """Every source file, downloaded once and checked every time."""
     folder.mkdir(parents=True, exist_ok=True)
-    wanted = [(NVD_URL.format(release=NVD_RELEASE, year=y), folder / f"CVE-{y}.json.xz") for y in YEARS]
+    wanted = [
+        (NVD_URL.format(release=NVD_RELEASE, year=y), folder / f"CVE-{y}.json.xz") for y in YEARS
+    ]
     wanted.append((KEV_URL, folder / "known_exploited_vulnerabilities.json"))
     for url, target in wanted:
         if not target.exists():
