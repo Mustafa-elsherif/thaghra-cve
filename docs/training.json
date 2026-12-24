@@ -1,0 +1,20 @@
+{
+ "strengths": {
+  "0.1": 0.1938,
+  "0.3": 0.1931,
+  "1.0": 0.212,
+  "3.0": 0.2281,
+  "10.0": 0.2205
+ },
+ "strength": 3.0,
+ "fitting_cves": 113693,
+ "fitting_exploited": 837,
+ "tokens_kept": 49159,
+ "calibration_cves": 28531,
+ "trained_on": "CVEs published before 2023-01-01",
+ "calibrated_on": "CVEs published in 2023",
+ "sources": {
+  "nvd_release": "v2026.12.24-010015",
+  "kev_commit": "2907ab2297f5f3350e92cc0e1359bcc703371a57"
+ }
+}
