@@ -1,15 +1,15 @@
 {
  "strengths": {
-  "0.1": 0.1938,
-  "0.3": 0.1931,
-  "1.0": 0.212,
-  "3.0": 0.2281,
-  "10.0": 0.2205
+  "0.1": 0.2202,
+  "0.3": 0.2268,
+  "1.0": 0.2368,
+  "3.0": 0.2343,
+  "10.0": 0.2209
  },
- "strength": 3.0,
+ "strength": 1.0,
  "fitting_cves": 113693,
  "fitting_exploited": 837,
- "tokens_kept": 49159,
+ "tokens_kept": 53544,
  "calibration_cves": 28531,
  "trained_on": "CVEs published before 2023-01-01",
  "calibrated_on": "CVEs published in 2023",
