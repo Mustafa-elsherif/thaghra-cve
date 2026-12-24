@@ -61,7 +61,7 @@ docker build -t thaghra . && docker run --rm --network none thaghra score --text
 ## Rebuild everything
 
 ```bash
-pip install ".[dev]"
+pip install ".[build]"          # Python 3.12 or newer, for scikit-learn 1.10
 python scripts/build_records.py   # downloads 11 pinned NVD feeds and CISA's catalogue, checks every SHA-256
 python scripts/train.py           # fits on CVEs before 2023, picks the strength on 2023
 python scripts/bands.py           # where the top 10%, 1% and 0.1% of 2024 began
