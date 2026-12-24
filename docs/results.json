@@ -14,9 +14,9 @@
   "calibration_steps": 16,
   "least_per_step": 50,
   "bands_2024": {
-   "top 0.1%": 0.166181,
-   "top 1%": 0.166181,
-   "top 10%": 0.012474
+   "top 0.1%": 0.3694099999999998,
+   "top 1%": -1.66778,
+   "top 10%": -4.46532
   },
   "cves_2024": 39937
  },
@@ -102,28 +102,28 @@
    },
    "calibration": [
     {
-     "band": "bottom 90%",
-     "cves": 35536,
-     "mean_forecast": 0.0027,
-     "share_exploited": 0.0021
-    },
-    {
-     "band": "90-99%",
-     "cves": 3739,
-     "mean_forecast": 0.0289,
-     "share_exploited": 0.0152
+     "band": "top 0.1%",
+     "cves": 40,
+     "mean_forecast": 0.1662,
+     "share_exploited": 0.15
     },
     {
      "band": "99-99.9%",
-     "cves": 0,
-     "mean_forecast": NaN,
-     "share_exploited": NaN
+     "cves": 360,
+     "mean_forecast": 0.1662,
+     "share_exploited": 0.0556
     },
     {
-     "band": "top 0.1%",
-     "cves": 662,
-     "mean_forecast": 0.1662,
-     "share_exploited": 0.0529
+     "band": "90-99%",
+     "cves": 3594,
+     "mean_forecast": 0.0408,
+     "share_exploited": 0.0173
+    },
+    {
+     "band": "bottom 90%",
+     "cves": 35943,
+     "mean_forecast": 0.0028,
+     "share_exploited": 0.0021
     }
    ]
   },

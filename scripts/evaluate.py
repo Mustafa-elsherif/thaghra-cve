@@ -99,12 +99,13 @@ if __name__ == "__main__":
                 "cvss_recall_top_1pct": [round(x, 4) for x in bootstrap(labels, cvss, lambda a, b: recall_at(a, b, 0.01))],
             }  # fmt: skip
             probs = np.array([model.probability(r) for r in rows])
-            bins = np.quantile(probs, [0.9, 0.99, 0.999])
+            # Bands by rank on the raw score: the probability table has ties at the top.
+            rank = np.argsort(np.argsort(-ours, kind="stable"), kind="stable") / len(ours)
             block["calibration"] = [
                 {"band": name, "cves": int(m.sum()), "mean_forecast": round(float(probs[m].mean()), 4),
                  "share_exploited": round(float(labels[m].mean()), 4)}
-                for name, m in (("bottom 90%", probs < bins[0]), ("90-99%", (probs >= bins[0]) & (probs < bins[1])),
-                                ("99-99.9%", (probs >= bins[1]) & (probs < bins[2])), ("top 0.1%", probs >= bins[2]))
+                for name, m in (("top 0.1%", rank < 0.001), ("99-99.9%", (rank >= 0.001) & (rank < 0.01)),
+                                ("90-99%", (rank >= 0.01) & (rank < 0.1)), ("bottom 90%", rank >= 0.1))
             ]  # fmt: skip
         results["periods"][period] = block
     (ROOT / "docs" / "results.json").write_text(
