@@ -12,6 +12,7 @@ import numpy as np
 
 from thaghra import data
 from thaghra.cli import VECTOR
+from thaghra.features import words
 from thaghra.model import Model
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,13 +51,21 @@ if __name__ == "__main__":
     last_day = recent[-1].record.published
     window = [e for e in recent if e.record.published >= f"{last_day[:7]}-01"] or recent[-2000:]
     scored = sorted(window, key=lambda e: -model.raw(e.record))
+    # Vendors often publish a run of near-identical CVEs; show each run once, with its size.
+    groups: dict[tuple[str, str], list] = {}
+    for place, e in enumerate(scored):
+        key = (e.record.vendor, " ".join(words(e.record.text)[:12]))
+        groups.setdefault(key, []).append((place, e))
+    runs = sorted(groups.values(), key=lambda g: g[0][0])[:15]
     watch = [{"id": e.record.id, "published": e.record.published,
               "vendor": e.record.vendor, "product": e.record.product,
               "text": e.record.text[:320], "cwes": e.record.cwes, "score": e.record.score,
               "probability": round(model.probability(e.record), 4), "rank_score": round(model.raw(e.record), 3),
               "reasons": [t for t, _ in model.reasons(e.record, 4)],
               "cna": e.record.cna, "vector": letters(e.record.vector),
-              "listed_days": e.days_to_listing} for e in scored[:30]]  # fmt: skip
+              "listed_days": e.days_to_listing, "rank": place + 1, "similar": len(g) - 1,
+              "similar_listed": sum(x.exploited for _, x in g[1:])}
+             for g in runs for place, e in g[:1]]  # fmt: skip
     results = json.loads((ROOT / "docs" / "results.json").read_text())
     payload = {"shares": SHARES, "curves": {"Thaghra": curve(labels, ours), "CVSS base score": curve(labels, cvss)},
                "test": {"cves": len(test), "exploited": int(labels.sum())},

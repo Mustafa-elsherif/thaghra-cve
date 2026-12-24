@@ -67,11 +67,14 @@
     "aware",
     "apple aware",
     "ios",
-    "aware report"
+    "report issue"
    ],
    "cna": "product-security@apple.com",
    "vector": "",
-   "listed_days": 1
+   "listed_days": 1,
+   "rank": 1,
+   "similar": 0,
+   "similar_listed": 0
   },
   {
    "id": "CVE-2026-19095",
@@ -93,7 +96,10 @@
    ],
    "cna": "arm-security@arm.com",
    "vector": "",
-   "listed_days": null
+   "listed_days": null,
+   "rank": 2,
+   "similar": 2,
+   "similar_listed": 0
   },
   {
    "id": "CVE-2026-108139",
@@ -115,51 +121,10 @@
    ],
    "cna": "support@hackerone.com",
    "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-19096",
-   "published": "2026-12-08",
-   "vendor": "arm ltd",
-   "product": "valhall gpu kbase kernel driver",
-   "text": "An unprivileged local process can access freed memory through GPU memory operations in the affected Arm Mali Kbase kernel drivers. Affected products and versions Valhall GPU Kbase Kernel Driver (r40p0 through r49p5, r50p0 through r54p3, r55p0 through r56p0). Arm 5th Gen GPU Architecture Kbase Kernel Driver (r41p0 throu",
-   "cwes": [
-    "CWE-416"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 2.963,
-   "reasons": [
-    "kernel",
-    "=cwe:CWE-416",
-    "unprivileged local",
-    "unprivileged"
-   ],
-   "cna": "arm-security@arm.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-7478",
-   "published": "2026-12-08",
-   "vendor": "arm ltd",
-   "product": "valhall gpu kbase kernel driver",
-   "text": "An unprivileged local process can access freed memory through GPU memory operations in the affected Arm Mali Kbase kernel drivers. Affected products and versions Valhall GPU Kbase Kernel Driver, Arm 5th Gen GPU Architecture Kbase Kernel Driver (r41p0 through r49p5, r50p0 through r54p3, r55p0 through r56p0).",
-   "cwes": [
-    "CWE-416"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 2.963,
-   "reasons": [
-    "kernel",
-    "=cwe:CWE-416",
-    "unprivileged local",
-    "unprivileged"
-   ],
-   "cna": "arm-security@arm.com",
-   "vector": "",
-   "listed_days": null
+   "listed_days": null,
+   "rank": 3,
+   "similar": 0,
+   "similar_listed": 0
   },
   {
    "id": "CVE-2026-146859",
@@ -181,7 +146,10 @@
    ],
    "cna": "cve@mitre.org",
    "vector": "AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
-   "listed_days": 0
+   "listed_days": 0,
+   "rank": 6,
+   "similar": 3,
+   "similar_listed": 1
   },
   {
    "id": "CVE-2026-132058",
@@ -203,7 +171,10 @@
    ],
    "cna": "cvd@cert.pl",
    "vector": "",
-   "listed_days": null
+   "listed_days": null,
+   "rank": 7,
+   "similar": 0,
+   "similar_listed": 0
   },
   {
    "id": "CVE-2026-146008",
@@ -223,7 +194,10 @@
    ],
    "cna": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
    "vector": "",
-   "listed_days": null
+   "listed_days": null,
+   "rank": 8,
+   "similar": 0,
+   "similar_listed": 0
   },
   {
    "id": "CVE-2026-141781",
@@ -245,73 +219,10 @@
    ],
    "cna": "chrome-cve-admin@google.com",
    "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141789",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Out of bounds write in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-787"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 2.031,
-   "reasons": [
-    "v8",
-    "allowed remote",
-    "arbitrary code",
-    "v8 google"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-153289",
-   "published": "2026-12-16",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Out of bounds write in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-787"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 2.031,
-   "reasons": [
-    "v8",
-    "allowed remote",
-    "arbitrary code",
-    "v8 google"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-153331",
-   "published": "2026-12-16",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Out of bounds write in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-787"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 2.031,
-   "reasons": [
-    "v8",
-    "allowed remote",
-    "arbitrary code",
-    "v8 google"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
+   "listed_days": null,
+   "rank": 9,
+   "similar": 4,
+   "similar_listed": 0
   },
   {
    "id": "CVE-2026-141693",
@@ -333,359 +244,10 @@
    ],
    "cna": "chrome-cve-admin@google.com",
    "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141697",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141748",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141749",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141776",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141791",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141793",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141795",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141862",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-148033",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 159.0.8154.58 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-153096",
-   "published": "2026-12-16",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-153129",
-   "published": "2026-12-16",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-153147",
-   "published": "2026-12-16",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-153192",
-   "published": "2026-12-16",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-153249",
-   "published": "2026-12-16",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-153301",
-   "published": "2026-12-16",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Type confusion in V8 in Google Chrome prior to 159.0.8154.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
-   "cwes": [
-    "CWE-843"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.835,
-   "reasons": [
-    "=cwe:CWE-843",
-    "v8",
-    "allowed remote",
-    "arbitrary code"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
-  },
-  {
-   "id": "CVE-2026-141767",
-   "published": "2026-12-09",
-   "vendor": "google",
-   "product": "chrome",
-   "text": "Out of bounds write in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Medium)",
-   "cwes": [
-    "CWE-787"
-   ],
-   "score": null,
-   "probability": 0.1662,
-   "rank_score": 1.807,
-   "reasons": [
-    "v8",
-    "allowed remote",
-    "arbitrary code",
-    "v8 google"
-   ],
-   "cna": "chrome-cve-admin@google.com",
-   "vector": "",
-   "listed_days": null
+   "listed_days": null,
+   "rank": 13,
+   "similar": 17,
+   "similar_listed": 0
   },
   {
    "id": "CVE-2026-133504",
@@ -711,7 +273,162 @@
    ],
    "cna": "5d1c2695-1a31-4499-88ae-e847036fd7e3",
    "vector": "",
-   "listed_days": null
+   "listed_days": null,
+   "rank": 30,
+   "similar": 0,
+   "similar_listed": 0
+  },
+  {
+   "id": "CVE-2026-141895",
+   "published": "2026-12-09",
+   "vendor": "google",
+   "product": "chrome",
+   "text": "Code injection in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+   "cwes": [
+    "CWE-94"
+   ],
+   "score": null,
+   "probability": 0.1662,
+   "rank_score": 1.649,
+   "reasons": [
+    "v8",
+    "=cwe:CWE-94",
+    "allowed remote",
+    "arbitrary code"
+   ],
+   "cna": "chrome-cve-admin@google.com",
+   "vector": "",
+   "listed_days": null,
+   "rank": 31,
+   "similar": 0,
+   "similar_listed": 0
+  },
+  {
+   "id": "CVE-2026-133517",
+   "published": "2026-12-08",
+   "vendor": "watchguard",
+   "product": "fireware os",
+   "text": "A double free and use-after-free vulnerability in the kernel netlink processing in WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message. The attacker must first be able to run code as an unprivileged process on the device.",
+   "cwes": [
+    "CWE-415",
+    "CWE-416"
+   ],
+   "score": null,
+   "probability": 0.1662,
+   "rank_score": 1.607,
+   "reasons": [
+    "kernel",
+    "=cwe:CWE-416",
+    "unprivileged",
+    "process"
+   ],
+   "cna": "5d1c2695-1a31-4499-88ae-e847036fd7e3",
+   "vector": "",
+   "listed_days": null,
+   "rank": 34,
+   "similar": 0,
+   "similar_listed": 0
+  },
+  {
+   "id": "CVE-2026-141865",
+   "published": "2026-12-09",
+   "vendor": "google",
+   "product": "chrome",
+   "text": "Out of bounds write in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker who had compromised the renderer process to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: Medium)",
+   "cwes": [
+    "CWE-787"
+   ],
+   "score": null,
+   "probability": 0.1662,
+   "rank_score": 1.602,
+   "reasons": [
+    "v8",
+    "allowed remote",
+    "arbitrary code",
+    "process"
+   ],
+   "cna": "chrome-cve-admin@google.com",
+   "vector": "",
+   "listed_days": null,
+   "rank": 35,
+   "similar": 0,
+   "similar_listed": 0
+  },
+  {
+   "id": "CVE-2026-146888",
+   "published": "2026-12-18",
+   "vendor": "mitel",
+   "product": "micollab",
+   "text": "A command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker with prior knowledge of an active conference call identifier to execute arbitrary commands within the context of the system due to insuffi",
+   "cwes": [
+    "CWE-78"
+   ],
+   "score": 9.0,
+   "probability": 0.1662,
+   "rank_score": 1.532,
+   "reasons": [
+    "wild",
+    "=cwe:CWE-78",
+    "exploited wild",
+    "remote code"
+   ],
+   "cna": "cve@mitre.org",
+   "vector": "AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+   "listed_days": 0,
+   "rank": 36,
+   "similar": 0,
+   "similar_listed": 0
+  },
+  {
+   "id": "CVE-2026-141850",
+   "published": "2026-12-09",
+   "vendor": "google",
+   "product": "chrome",
+   "text": "Use after free in V8 in Google Chrome prior to 158.0.8127.107 allowed a remote attacker to execute arbitrary code inside the sandbox via a crafted HTML page. (Chromium security severity: High)",
+   "cwes": [
+    "CWE-416"
+   ],
+   "score": null,
+   "probability": 0.1662,
+   "rank_score": 1.404,
+   "reasons": [
+    "v8",
+    "=cwe:CWE-416",
+    "allowed remote",
+    "arbitrary code"
+   ],
+   "cna": "chrome-cve-admin@google.com",
+   "vector": "",
+   "listed_days": null,
+   "rank": 37,
+   "similar": 6,
+   "similar_listed": 0
+  },
+  {
+   "id": "CVE-2026-133507",
+   "published": "2026-12-08",
+   "vendor": "watchguard",
+   "product": "fireware os",
+   "text": "An out-of-bounds write vulnerability in the IP Spoofing kernel module of WatchGuard Fireware OS allows a local, non-root process on the Firebox to execute code with kernel privileges by sending a specially crafted message to the module’s management interface. The attacker must first be able to run code as an unprivileg",
+   "cwes": [
+    "CWE-129",
+    "CWE-787"
+   ],
+   "score": null,
+   "probability": 0.1662,
+   "rank_score": 1.329,
+   "reasons": [
+    "kernel",
+    "unprivileged",
+    "process",
+    "execute code"
+   ],
+   "cna": "5d1c2695-1a31-4499-88ae-e847036fd7e3",
+   "vector": "",
+   "listed_days": null,
+   "rank": 40,
+   "similar": 0,
+   "similar_listed": 0
   }
  ],
  "bands": {
@@ -721,28 +438,28 @@
  },
  "calibration": [
   {
-   "band": "bottom 90%",
-   "cves": 35536,
-   "mean_forecast": 0.0027,
-   "share_exploited": 0.0021
-  },
-  {
-   "band": "90-99%",
-   "cves": 3739,
-   "mean_forecast": 0.0289,
-   "share_exploited": 0.0152
+   "band": "top 0.1%",
+   "cves": 40,
+   "mean_forecast": 0.1662,
+   "share_exploited": 0.15
   },
   {
    "band": "99-99.9%",
-   "cves": 0,
-   "mean_forecast": NaN,
-   "share_exploited": NaN
+   "cves": 360,
+   "mean_forecast": 0.1662,
+   "share_exploited": 0.0556
   },
   {
-   "band": "top 0.1%",
-   "cves": 662,
-   "mean_forecast": 0.1662,
-   "share_exploited": 0.0529
+   "band": "90-99%",
+   "cves": 3594,
+   "mean_forecast": 0.0408,
+   "share_exploited": 0.0173
+  },
+  {
+   "band": "bottom 90%",
+   "cves": 35943,
+   "mean_forecast": 0.0028,
+   "share_exploited": 0.0021
   }
  ],
  "headline": {
