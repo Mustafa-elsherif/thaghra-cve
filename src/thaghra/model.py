@@ -63,15 +63,53 @@ class Model:
         return cls(weights, float(payload["intercept"]), cuts, probs, payload.get("meta", {}))
 
 
-def calibration(raw: list[float], labels: list[int]) -> tuple[list[float], list[float]]:
-    """A monotone step table from raw score to probability (isotonic regression on validation)."""
-    from sklearn.isotonic import IsotonicRegression
+def calibration(
+    raw: list[float], labels: list[int], least: int = 50
+) -> tuple[list[float], list[float]]:
+    """A monotone step table from raw score to probability, fitted on the validation year.
 
-    fit = IsotonicRegression(out_of_bounds="clip", y_min=0.0, y_max=1.0).fit(raw, labels)
-    xs, ys = list(fit.X_thresholds_), list(fit.y_thresholds_)
-    cuts, probs = [], [ys[0]]
-    for i in range(1, len(xs)):
-        if ys[i] != probs[-1]:
-            cuts.append((xs[i - 1] + xs[i]) / 2)
-            probs.append(ys[i])
-    return cuts, probs
+    Pool adjacent violators, as isotonic regression does, but never leave a step with fewer than
+    `least` CVEs: a top step of three CVEs, all exploited, would otherwise promise certainty.
+    """
+    order = sorted(range(len(raw)), key=lambda i: raw[i])
+    # Each block: [lowest raw, highest raw, exploited, count]
+    blocks: list[list[float]] = []
+    for i in order:
+        blocks.append([raw[i], raw[i], labels[i], 1])
+        while len(blocks) > 1 and blocks[-2][2] / blocks[-2][3] >= blocks[-1][2] / blocks[-1][3]:
+            hi = blocks.pop()
+            blocks[-1][1], blocks[-1][2], blocks[-1][3] = (
+                hi[1],
+                blocks[-1][2] + hi[2],
+                blocks[-1][3] + hi[3],
+            )
+    # Merge small blocks into their neighbour below until every step is large enough.
+    merged: list[list[float]] = []
+    for b in blocks:
+        if merged and (merged[-1][3] < least or b[3] < least):
+            m = merged[-1]
+            m[1], m[2], m[3] = b[1], m[2] + b[2], m[3] + b[3]
+        else:
+            merged.append(list(b))
+    while len(merged) > 1 and merged[-1][3] < least:
+        hi = merged.pop()
+        merged[-1][1], merged[-1][2], merged[-1][3] = (
+            hi[1],
+            merged[-1][2] + hi[2],
+            merged[-1][3] + hi[3],
+        )
+    # Merging can break the order of rates; pool again until they rise.
+    i = 1
+    while i < len(merged):
+        if merged[i - 1][2] / merged[i - 1][3] >= merged[i][2] / merged[i][3]:
+            hi = merged.pop(i)
+            merged[i - 1][1], merged[i - 1][2], merged[i - 1][3] = (
+                hi[1],
+                merged[i - 1][2] + hi[2],
+                merged[i - 1][3] + hi[3],
+            )
+            i = max(1, i - 1)
+        else:
+            i += 1
+    cuts = [(merged[k - 1][1] + merged[k][0]) / 2 for k in range(1, len(merged))]
+    return cuts, [m[2] / m[3] for m in merged]

@@ -52,3 +52,14 @@ def test_the_shipped_model_ranks_a_classic_rce_above_a_ui_bug():
     assert m.probability(R) > m.probability(ui)
     assert 0 <= m.probability(ui) <= m.probability(R) <= 1
     assert m.meta["trained_on"] == "CVEs published before 2023-01-01"
+
+
+def test_calibration_rises_and_keeps_every_step_large():
+    from thaghra.model import calibration
+
+    raw = [i / 100 for i in range(1000)]
+    labels = [1 if i % 97 == 0 or i > 996 else 0 for i in range(1000)]  # three sure ones on top
+    cuts, probs = calibration(raw, labels, least=50)
+    assert probs == sorted(probs) and len(probs) == len(cuts) + 1
+    assert max(probs) < 0.2  # three of three at the very top do not become certainty
+    assert cuts == sorted(cuts)
