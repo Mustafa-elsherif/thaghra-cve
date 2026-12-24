@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Thaghra · which new CVEs will be exploited</title>
+<meta name="description" content="A watch on the sea wall: ranks newly published CVEs by their chance of being exploited, from what is known the day they appear. Scored in your browser.">
+<meta name="theme-color" content="#0d2a3a">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="words">
+    <p class="mark"><span lang="ar" dir="rtl">ثغرة</span> Thaghra</p>
+    <h1>Which of today's new vulnerabilities will attackers use?</h1>
+    <p class="lead">More than a hundred CVEs are published on a busy day, and only a few of them are ever exploited. Thaghra reads each one as it appears, before any exploit exists, and ranks it by the chance that it will join CISA's list of exploited vulnerabilities. It was trained on CVEs up to 2022 and tested on all of 2024.</p>
+    <dl class="tally" id="tally">
+      <div><dt>Exploited 2024 CVEs found in the top 1%, by Thaghra</dt><dd id="h-ours">–</dd></div>
+      <div><dt>The same, ranking by CVSS score</dt><dd id="h-cvss">–</dd></div>
+      <div><dt>CVEs it was tested on</dt><dd id="h-test">–</dd></div>
+    </dl>
+  </div>
+  <figure class="tower">
+    <img src="photos/tower.webp" srcset="photos/tower-small.webp 600w, photos/tower.webp 960w" sizes="(max-width: 860px) 100vw, 40vw" alt="A round watchtower of the Citadel of Qaitbay in Alexandria, with arrow slits, against a clear sky" width="960" height="1238">
+    <figcaption>A watchtower of the Citadel of Qaitbay, on Alexandria's sea wall.</figcaption>
+  </figure>
+</header>
+
+<main>
+  <section class="try" aria-labelledby="t-title">
+    <div class="head">
+      <h2 id="t-title">Score a description</h2>
+      <p>Paste a CVE as it was first published, or start from one of the latest. The model runs here, in your browser, from the same weights file the command line uses.</p>
+    </div>
+    <form id="form" class="form" autocomplete="off">
+      <label class="wide">Description <textarea id="f-text" rows="5" maxlength="20000" required></textarea></label>
+      <label>Weakness <input id="f-cwe" placeholder="CWE-78" maxlength="40"></label>
+      <label>Vendor <input id="f-vendor" maxlength="80"></label>
+      <label>Product <input id="f-product" maxlength="120"></label>
+      <label>CVSS score <input id="f-score" type="number" min="0" max="10" step="0.1"></label>
+      <label class="wide">CVSS vector <input id="f-vector" placeholder="AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" maxlength="80"></label>
+      <p class="examples" id="examples"></p>
+    </form>
+    <output id="verdict" class="verdict" for="form" aria-live="polite"></output>
+  </section>
+
+  <section aria-labelledby="c-title">
+    <div class="head">
+      <h2 id="c-title">Look at a few, catch more</h2>
+      <p>Every CVE of 2024, ranked on the day it was published. If a team checks only the top of the list, how many of the year's exploited vulnerabilities are in what it checked?</p>
+    </div>
+    <svg id="curve" class="curve" role="img"></svg>
+    <p class="key"><i class="k-ours"></i> Thaghra <i class="k-cvss"></i> CVSS base score, highest first</p>
+  </section>
+
+  <section aria-labelledby="w-title">
+    <div class="head">
+      <h2 id="w-title">This month's watch list</h2>
+      <p id="w-note"></p>
+    </div>
+    <ol id="watch" class="watch"></ol>
+  </section>
+
+  <section class="limits" aria-labelledby="l-title">
+    <h2 id="l-title">What it cannot tell you</h2>
+    <ul>
+      <li>It ranks; it does not decide. A low score is not a promise that a flaw is safe to leave.</li>
+      <li>The label is CISA's catalogue, which misses exploitation it has not seen and lists some CVEs years after they appear.</li>
+      <li>On 2025 and 2026 it is no better than ranking by CVSS score. The world it learned from keeps changing, and those years' labels are still filling in. Retraining on newer years is the next step.</li>
+      <li>It was fitted on full NVD descriptions. A short line typed by hand reads differently from a real record.</li>
+    </ul>
+    <p class="note" id="calib"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Data: the National Vulnerability Database, through the daily feeds republished by Fraunhofer FKIE, and CISA's Known Exploited Vulnerabilities catalogue, both pinned to one release. Photograph: a watchtower of the Citadel of Qaitbay by Slyronit, CC BY-SA 4.0, Wikimedia Commons. Type: Spectral, Atkinson Hyperlegible, IBM Plex Mono and Aref Ruqaa, SIL Open Font License.</p>
+  <p>Built by <a href="https://github.com/Mustafa-elsherif">Mustafa ElSherif</a> · <a href="https://github.com/Mustafa-elsherif/thaghra-cve">Code and evaluation</a> · MIT licence</p>
+</footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
