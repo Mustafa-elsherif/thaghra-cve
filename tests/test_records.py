@@ -62,3 +62,15 @@ def test_a_feed_streams_and_round_trips(tmp_path):
     assert list(read(target)) == rows
     with gzip.open(target, "rt") as f:
         assert json.loads(f.readline())["score"] == 7.5
+
+
+def test_a_score_added_later_by_another_party_is_not_the_cnas():
+    cisa = "134c704f-9b21-4f2e-91b3-4a467353bcc0"
+    later = {
+        "source": cisa,
+        "type": "Secondary",
+        "cvssData": {"baseScore": 9.8, "attackVector": "NETWORK"},
+    }
+    item = {**ITEM, "metrics": {"cvssMetricV31": [later]}}
+    r = parse(item)
+    assert r.score is None and r.score_from == ""

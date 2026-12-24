@@ -43,7 +43,9 @@ def _english(descriptions: list[dict]) -> str:
 
 def _cvss(metrics: dict, cna: str) -> tuple[float | None, str, dict[str, str]]:
     rows = [m for key in ("cvssMetricV31", "cvssMetricV30") for m in metrics.get(key, [])]
-    own = [m for m in rows if m.get("source") == cna or m.get("type") == "Secondary"]
+    # Only the CNA's own score. Other "Secondary" scores include those CISA adds later through
+    # its Vulnrichment programme, often to vulnerabilities it has seen exploited: a leak.
+    own = [m for m in rows if cna and m.get("source") == cna]
     nvd = [m for m in rows if m.get("source") == "nvd@nist.gov"]
     for chosen, origin in ((own, "cna"), (nvd, "nvd")):
         if chosen:
