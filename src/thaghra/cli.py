@@ -61,16 +61,18 @@ def record(text: str, cwe: str = "", vendor: str = "", product: str = "", cna: s
                   vector=vector(cvss) if cvss else {})  # fmt: skip
 
 
-def band(m: Model, p: float) -> str:
+def band(m: Model, r: Record) -> str:
+    """Where this CVE would have ranked among 2024's, by raw score so that ties do not blur it."""
+    raw = m.raw(r)
     for name, cut in m.meta.get("bands_2024", {}).items():
-        if p >= cut:
+        if raw >= cut:
             return name
     return "below the top 10%"
 
 
 def verdict(m: Model, r: Record) -> dict:
-    p = m.probability(r)
-    return {"id": r.id, "probability": round(p, 4), "rank_in_2024": band(m, p),
+    return {"id": r.id, "probability": round(m.probability(r), 4), "rank_in_2024": band(m, r),
+            "score": round(m.raw(r), 3),
             "reasons": [t for t, _ in m.reasons(r)]}  # fmt: skip
 
 
@@ -106,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(verdict(m, rec), indent=1))
         elif args.command == "rank":
             rows = [x for x in map(parse, items(args.file)) if x is not None]
-            ranked = sorted((verdict(m, x) for x in rows), key=lambda v: -v["probability"])
+            ranked = sorted((verdict(m, x) for x in rows), key=lambda v: -v["score"])
             ranked = ranked[: max(args.top, 0)]
             if args.json:
                 print(json.dumps(ranked, indent=1))
