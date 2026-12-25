@@ -18,6 +18,8 @@ A busy day brings more than a hundred new CVEs, and only a few of them are ever 
 
 Trained on CVEs published before 2023, calibrated on 2023, and tested once on every CVE published in 2024 (39,937, of which 165 are now in CISA's catalogue):
 
+![Exploited CVEs found by checking only a few. Tested on all of 2024. On 2025 and 2026 there is no gain over CVSS.](docs/diagrams/results.webp)
+
 | | Thaghra | CVSS base score |
 |---|---|---|
 | Exploited CVEs found by checking the top 1% | **15.8%** (10.7 to 21.5) | 4.9% (1.8 to 8.5) |
@@ -72,6 +74,8 @@ python scripts/page_data.py       # docs/site/data.json
 The build reads about 1.2 GB of compressed JSON and takes a few minutes on two CPU cores.
 
 ## How it works
+
+![How it works. CVE record: As it was first published. Day-one fields: Later scores and notes are removed. Labels: CISA’s list of what was exploited, with dates. Calibrated model: A chance, and not a mark out of ten. Ranked day: Which few to patch first.](docs/diagrams/how-it-works.webp)
 
 | Part | File |
 |---|---|
